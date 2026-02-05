@@ -242,20 +242,22 @@ async function loadPackagist() {
 
   try {
     const listRes = await fetch(
-      "https://packagist.org/packages/list.json?vendor=mrsandipmandal"
+      "https://api.allorigins.win/raw?url=" +
+      encodeURIComponent("https://packagist.org/packages/list.json?vendor=mrsandipmandal")
     );
-    const listData = await listRes.json();
 
+    const listData = await listRes.json();
     grid.innerHTML = "";
 
     const packages = listData.packageNames.slice(0, 6);
 
     for (const fullName of packages) {
       const pkgRes = await fetch(
-        `https://packagist.org/packages/${fullName}.json`
+        "https://api.allorigins.win/raw?url=" +
+        encodeURIComponent(`https://packagist.org/packages/${fullName}.json`)
       );
-      const pkg = await pkgRes.json();
 
+      const pkg = await pkgRes.json();
       const versions = Object.values(pkg.package.versions || {});
       const latest = versions[0] || {};
 
@@ -283,7 +285,8 @@ async function loadPackagist() {
     }
 
   } catch (e) {
-    grid.innerHTML = "<p>Failed to load Packagist packages.</p>";
+    console.error("Packagist load failed", e);
+    grid.innerHTML = "<p>Unable to load Packagist packages.</p>";
   }
 }
 </script>
